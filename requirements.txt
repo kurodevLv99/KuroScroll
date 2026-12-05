@@ -1,4 +1,5 @@
 flet
+flet-webview
 flask
 requests
 beautifulsoup4

@@ -4,6 +4,7 @@ version = "1.0.0"
 description = "KuroScroll Manga & Manhwa Reader"
 dependencies = [
     "flet",
+    "flet-webview",
     "flask",
     "requests",
     "beautifulsoup4"

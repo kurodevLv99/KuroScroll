@@ -1,4 +1,5 @@
 import flet as ft
+import flet_webview as fwv
 import threading
 import time
 from app import app
@@ -14,7 +15,7 @@ def main(page: ft.Page):
     threading.Thread(target=run_flask, daemon=True).start()
     time.sleep(1.5)
     
-    wv = ft.WebView(
+    wv = fwv.WebView(
         url="http://127.0.0.1:5000",
         expand=True
     )
