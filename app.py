@@ -6,8 +6,8 @@ from urllib.parse import urljoin, quote
 app = Flask(__name__)
 app.secret_key = "kuroscroll_pro_rgb_secret"
 
-BASE_DIR = os.path.expanduser("~/manga_app")
-LIBRARY_DIR = os.path.expanduser("~/storage/downloads/KuroScroll_Library")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+LIBRARY_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "KuroScroll_Library")
 DB_PATH = os.path.join(BASE_DIR, "users_data.db")
 os.makedirs(LIBRARY_DIR, exist_ok=True)
 
