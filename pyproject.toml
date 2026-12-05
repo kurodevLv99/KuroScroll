@@ -1,0 +1,14 @@
+[project]
+name = "kuroscroll"
+version = "1.0.0"
+description = "KuroScroll Manga & Manhwa Reader"
+dependencies = [
+    "flet",
+    "flask",
+    "requests",
+    "beautifulsoup4"
+]
+
+[tool.flet]
+org = "com.kuroscroll.app"
+product = "KuroScroll"
