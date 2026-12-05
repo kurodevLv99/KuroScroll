@@ -11,16 +11,13 @@ def main(page: ft.Page):
     page.padding = 0
     page.bgcolor = "#09090d"
     
-    # تشغيل سيرفر التطبيق المحلي في الخلفية
     threading.Thread(target=run_flask, daemon=True).start()
     time.sleep(1.5)
     
-    # عرض التطبيق بملء الشاشة
     wv = ft.WebView(
         url="http://127.0.0.1:5000",
-        expand=True,
-        javascript_enabled=True
+        expand=True
     )
     page.add(wv)
 
-ft.app(target=main)
+ft.run(main)
