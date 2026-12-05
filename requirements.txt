@@ -1,0 +1,4 @@
+flet
+flask
+requests
+beautifulsoup4
