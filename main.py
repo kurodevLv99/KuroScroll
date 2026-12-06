@@ -13,7 +13,7 @@ def main(page: ft.Page):
     page.bgcolor = "#09090d"
     
     threading.Thread(target=run_flask, daemon=True).start()
-    time.sleep(1.5)
+    time.sleep(2.5)
     
     wv = fwv.WebView(
         url="http://127.0.0.1:5000",
