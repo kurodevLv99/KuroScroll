@@ -10,23 +10,20 @@ jobs:
           python-version: '3.12'
       - name: Install Flet
         run: pip install --upgrade flet
-      - name: Enable Cleartext Traffic in Flet Template
+      - name: Enable Cleartext Traffic
         run: |
           python -c '
-          import flet, os, glob
-          flet_dir = os.path.dirname(flet.__file__)
-          for root, _, files in os.walk(flet_dir):
+          import flet, os
+          for root, _, files in os.walk(os.path.dirname(flet.__file__)):
               for f in files:
                   if f == "AndroidManifest.xml":
                       p = os.path.join(root, f)
                       txt = open(p).read()
                       if "usesCleartextTraffic" not in txt:
-                          txt = txt.replace("<application", "<application android:usesCleartextTraffic=\"true\"")
-                          open(p, "w").write(txt)
-                          print("Patched:", p)
+                          open(p, "w").write(txt.replace("<application", "<application android:usesCleartextTraffic=\"true\""))
           '
       - name: Build APK
-        run: flet build apk --yes --clear-cache
+        run: flet build apk --yes
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
